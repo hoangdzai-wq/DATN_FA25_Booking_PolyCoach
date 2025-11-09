@@ -18,13 +18,13 @@
                 <strong>Nhà xe:</strong> {{ $trip->bus->name ?? 'Chưa có thông tin' }}
             </p>
             <p class="card-text mb-2">
-                <strong>Loại xe:</strong> {{ $trip->bus->type ?? 'Chưa có thông tin' }}
+                <strong>Loại xe:</strong> {{ $trip->bus->loai_xe ?? 'Chưa có thông tin' }}
             </p>
             <p class="card-text mb-2">
                 <strong>Số ghế:</strong> {{ $trip->bus->seat_count ?? 'Chưa có thông tin' }}
             </p>
             <p class="card-text mb-2">
-                <strong>Giá vé:</strong> {{ number_format($trip->price, 0, ',', '.') }} đ
+                <strong>Giá vé:</strong> {{ number_format($trip->gia_ve, 0, ',', '.') }} đ
             </p>
             <p class="card-text mb-2">
                 <strong>Mô tả:</strong> {{ $trip->description ?? 'Không có mô tả' }}
@@ -36,7 +36,7 @@
     <div class="card shadow-sm">
         <div class="card-body">
             <h5 class="card-title mb-3">Đặt vé ngay</h5>
-            <form action="{{ route('client.bookings.store') }}" method="POST">
+            <form action="" method="POST">
                 @csrf
                 <input type="hidden" name="trip_id" value="{{ $trip->id }}">
 

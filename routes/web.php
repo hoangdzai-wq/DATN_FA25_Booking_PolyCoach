@@ -6,6 +6,7 @@ use App\Http\Middleware\AdminMiddleware;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Admin\BusController;
 use App\Http\Controllers\Admin\TripController;
+use App\Http\Controllers\Client\TripController as ClientTripController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\RouteController;
 use App\Http\Controllers\Admin\ReviewController;
@@ -23,8 +24,9 @@ use App\Http\Controllers\Client\HomeController;
 
 
 Route::get('/', [HomeController::class, 'index'])->name('client.home');
-Route::get('/chuyen-di', [TripController::class, 'index'])->name('client.trips');
-Route::get('/tim-chuyen-di', [TripController::class, 'search'])->name('client.searchTrips');
+// Route::get('/chuyen-di', [ClientTripController::class, 'index'])->name('client.trips');
+Route::get('/tim-chuyen-di', [ClientTripController::class, 'search'])->name('client.searchTrips');
+Route::get('/chuyen-di/{id}', [ClientTripController::class, 'show'])->name('client.trips.show');
 // Route::post('/bookings', [BookingController::class, 'store'])->name('client.bookings.store');
 
 

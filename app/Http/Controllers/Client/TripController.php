@@ -8,58 +8,46 @@ use App\Models\Trip;
 
 class TripController extends Controller
 {
-    // Trang danh sách chuyến
-    public function index(Request $request)
+    public function search(Request $request)
     {
-        $query = Trip::query();
+        $query = Trip::with(['route', 'bus']);
 
-        // Lọc theo điểm đi, điểm đến, ngày đi
+        // Lọc theo điểm đi (qua quan hệ route)
         if ($request->filled('from')) {
-            $query->where('from', 'like', '%' . $request->from . '%');
+            $from = $request->from;
+            $query->whereHas('route', function ($q) use ($from) {
+                $q->where('diem_di', 'like', '%' . $from . '%');
+            });
         }
 
+        // Lọc theo điểm đến
         if ($request->filled('to')) {
-            $query->where('to', 'like', '%' . $request->to . '%');
+            $to = $request->to;
+            $query->whereHas('route', function ($q) use ($to) {
+                $q->where('diem_den', 'like', '%' . $to . '%');
+            });
         }
 
+        // Lọc theo ngày đi (cột thực tế: ngay_khoi_hanh)
         if ($request->filled('date')) {
-            $query->whereDate('departure_time', $request->date);
+            $query->whereDate('ngay_khoi_hanh', $request->date);
+
         }
 
-        $trips = $query->paginate(10);
+        // Lọc theo số ghế trống (cột: so_ghe_trong)
+        // if ($request->filled('seats')) {
+        //     $query->where('so_ghe_trong', '>=', (int) $request->seats);
+        // }
+
+        // Phân trang 10 chuyến/ trang và giữ query string
+        $trips = $query->paginate(10)->withQueryString();
 
         return view('client.trips.index', compact('trips'));
     }
-
-    // Form tìm kiếm chuyến
-
-    public function search(Request $request)
-{
-    $query = Trip::query();
-
-    // Lọc theo điểm đi
-    if ($request->filled('from')) {
-        $query->where('from', 'like', '%' . $request->from . '%');
+    // Trang chi tiết chuyến
+    public function show($id)
+    {
+        $trip = Trip::with(['route', 'bus'])->findOrFail($id);
+        return view('client.trips.show', compact('trip'));
     }
-
-    // Lọc theo điểm đến
-    if ($request->filled('to')) {
-        $query->where('to', 'like', '%' . $request->to . '%');
-    }
-
-    // Lọc theo ngày đi
-    if ($request->filled('date')) {
-        $query->whereDate('departure_time', $request->date); // giả sử cột ngày đi là departure_time
-    }
-
-    // Lọc theo số ghế trống
-    if ($request->filled('seats')) {
-        $query->where('available_seats', '>=', $request->seats); // giả sử cột số ghế trống là available_seats
-    }
-
-    // Phân trang 10 chuyến/ trang và giữ query string
-    $trips = $query->paginate(10)->withQueryString();
-
-    return view('client.trips.index', compact('trips'));
-}
 }

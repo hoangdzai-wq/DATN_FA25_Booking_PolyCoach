@@ -36,10 +36,10 @@
                                 <strong>Ngày đi:</strong> {{ \Carbon\Carbon::parse($trip->departure_time)->format('d/m/Y H:i') }}
                             </p>
                             <p class="card-text mb-1">
-                                <strong>Giá vé:</strong> {{ number_format($trip->price, 0, ',', '.') }} đ
+                                <strong>Giá vé:</strong> {{ number_format($trip->gia_ve, 0, ',', '.') }} đ
                             </p>
                             <p class="card-text mb-1">
-                                <strong>Nhà xe:</strong> {{ $trip->bus->name ?? 'Chưa có thông tin' }}
+                                <strong>Nhà xe:</strong> {{ $trip->bus->loai_xe ?? 'Chưa có thông tin' }}
                             </p>
                             <a href="{{ route('client.trips.show', $trip->id) }}" class="btn btn-outline-primary mt-2">Xem chi tiết</a>
                         </div>
